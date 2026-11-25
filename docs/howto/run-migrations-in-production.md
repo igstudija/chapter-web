@@ -83,6 +83,15 @@ outside the team is refused. A CLI deploy from a directory without `.git` carrie
 no author, which is why the copy above removes it. The lasting fix is to add the
 author to the team, or to deploy from an account that is in it.
 
+A pull request merged with **Create a merge commit** gets a new commit whose
+author is whoever pressed **Merge**. The authors of the commits inside it do not
+count. So pushes to the production branch keep deploying as long as pull
+requests are merged from the GitHub account connected to the Vercel account that
+owns the team. A merge from any other account is blocked even when the code is
+fine. The GitHub status on the merge commit then reads `Git author <login> must
+have access to the project on Vercel to create deployments`. Squash and rebase
+merges keep the pull request's own authors.
+
 ## Rolling back
 
 ```bash
