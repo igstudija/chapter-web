@@ -49,6 +49,27 @@ export interface SlideMember {
   attendanceType?: 'onsite' | 'online' | null
 }
 
+/**
+ * Orders a power group's members by seniority: earliest inauguration first.
+ * The group lead gets no place of their own; the red frame on the group slide
+ * already marks them. A member without an inauguration date goes last, since a
+ * missing date says nothing about how long they have been in the chapter.
+ * Ties keep their incoming order.
+ */
+export const bySeniority = (
+  a: Pick<SlideMember, 'inaugurationDate'>,
+  b: Pick<SlideMember, 'inaugurationDate'>,
+): number => {
+  const joined = (m: Pick<SlideMember, 'inaugurationDate'>) => {
+    const time = m.inaugurationDate ? new Date(m.inaugurationDate).getTime() : NaN
+    return Number.isNaN(time) ? Infinity : time
+  }
+  const dateA = joined(a)
+  const dateB = joined(b)
+  if (dateA === dateB) return 0
+  return dateA < dateB ? -1 : 1
+}
+
 export interface SlidePowerGroup {
   id: string
   title: string

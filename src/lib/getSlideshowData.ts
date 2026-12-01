@@ -7,6 +7,7 @@ import type {
   SlideMember,
   SlidePowerGroup,
 } from './buildSlides'
+import { bySeniority } from './buildSlides'
 import { DEFAULT_ORG_NAME } from './branding'
 
 interface SiteForSlides {
@@ -194,13 +195,7 @@ export async function getSlideshowData(
   }
 
   for (const groupId of Object.keys(membersByGroup)) {
-    membersByGroup[groupId].sort((a, b) => {
-      if (a.powerGroupLead && !b.powerGroupLead) return -1
-      if (!a.powerGroupLead && b.powerGroupLead) return 1
-      const dateA = a.inaugurationDate ? new Date(a.inaugurationDate).getTime() : 0
-      const dateB = b.inaugurationDate ? new Date(b.inaugurationDate).getTime() : 0
-      return dateA - dateB
-    })
+    membersByGroup[groupId].sort(bySeniority)
   }
 
   const powerGroupsById: Record<string, SlidePowerGroup> = {}
