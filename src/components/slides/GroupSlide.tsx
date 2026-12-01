@@ -52,17 +52,16 @@ export const groupSlideLogoUrl = (url: string): string => getThumbnailUrl(url, '
 
 const RIGHT_PANEL_WIDTH = 520
 
+/**
+ * Members are drawn in the order they arrive: getSlideshowData sorts each group
+ * by seniority (`bySeniority`). The lead is not moved to the front; their red
+ * frame is what marks them.
+ */
 export function GroupSlide({ group, members, translations }: GroupSlideProps) {
-  const sortedMembers = [...members].sort((a, b) => {
-    if (a.powerGroupLead && !b.powerGroupLead) return -1
-    if (!a.powerGroupLead && b.powerGroupLead) return 1
-    return 0
-  })
-
   const totalGiven = members.reduce((sum, m) => sum + (m.tyfcbGiven ?? 0), 0)
   const totalReceived = members.reduce((sum, m) => sum + (m.tyfcbReceived ?? 0), 0)
 
-  const memberCount = sortedMembers.length
+  const memberCount = members.length
   let gridCols: number
   if (memberCount <= 6) gridCols = memberCount
   else if (memberCount <= 12) gridCols = Math.ceil(memberCount / 2)
@@ -116,7 +115,7 @@ export function GroupSlide({ group, members, translations }: GroupSlideProps) {
               gridTemplateColumns: `repeat(${gridCols}, minmax(0, 180px))`,
             }}
           >
-            {sortedMembers.map((member) => (
+            {members.map((member) => (
               <div
                 key={member.id}
                 className={`flex w-[180px] flex-col overflow-hidden rounded-xl bg-white shadow-md ${
